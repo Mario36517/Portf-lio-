@@ -3,35 +3,143 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mário - Portfólio</title>
+<title>Mário | Portfólio</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#0f172a;color:white;text-align:center}
-header{padding:60px 20px}
-h1{font-size:40px}
-p{color:#cbd5e1}
-.card{background:white;color:black;margin:20px;padding:20px;border-radius:12px;max-width:600px;margin-left:auto;margin-right:auto;text-align:left}
-a{color:#2563eb;text-decoration:none;font-weight:bold}
-footer{padding:20px;color:#94a3b8}
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --text:#111827; --muted:#6b7280;
+  --primary:#2563eb; --primary2:#7c3aed; --border:#e5e7eb;
+}
+[data-theme="dark"]{
+  --bg:#0f172a; --card:#1e293b; --text:#f8fafc; --muted:#94a3b8;
+  --primary:#60a5fa; --primary2:#a78bfa; --border:#334155;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0}
+.nav{max-width:1100px;margin:auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:bold;font-size:22px}
+.logo span{color:var(--primary)}
+.nav-links{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
+.nav-links a{color:var(--text);text-decoration:none;font-weight:bold;font-size:14px}
+#themeBtn{border:1px solid var(--border);background:var(--bg);color:var(--text);padding:8px 14px;border-radius:20px;cursor:pointer}
+.hero{max-width:1100px;margin:auto;padding:50px 20px;display:grid;grid-template-columns:1fr;gap:24px;align-items:center}
+.hero h1{font-size:38px;line-height:1.1}
+.hero h1 span{background:linear-gradient(90deg,var(--primary),var(--primary2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);margin:14px 0}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{background:var(--primary);color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:bold}
+.btn2{border:1px solid var(--border);color:var(--text);padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:bold;background:var(--card)}
+.hero-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;text-align:center}
+.hero-card .avatar{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary2));display:flex;align-items:center;justify-content:center;font-size:40px;margin:auto}
+.stats{display:flex;justify-content:space-around;margin-top:18px}
+.stats b{font-size:20px;display:block}
+section{max-width:1100px;margin:auto;padding:30px 20px}
+h2{font-size:28px;margin-bottom:6px}
+.subtitle{color:var(--muted);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px}
+.card h3{margin-bottom:8px}
+.tag{display:inline-block;background:var(--bg);border:1px solid var(--border);padding:4px 10px;border-radius:20px;font-size:12px;margin:4px 4px 0 0}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skill{flex:1 1 120px;background:var(--card);border:1px solid var(--border);padding:14px;border-radius:12px;text-align:center;font-weight:bold}
+footer{text-align:center;padding:30px 20px;color:var(--muted)}
+@media(min-width:768px){
+  .hero{grid-template-columns:1.2fr 1fr}
+  .hero h1{font-size:52px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:1024px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .nav{padding:18px 20px}
+}
 </style>
 </head>
 <body>
+
 <header>
-<h1>Mário</h1>
-<p>Estudante | Criador de Sites | Portfólio</p>
-<p>Olá! Este é o meu primeiro portfólio publicado no GitHub.</p>
+  <nav class="nav">
+    <div class="logo">Mário<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <button id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
+  </nav>
 </header>
-<div class="card">
-<h2>Sobre Mim</h2>
-<p>Sou o Mário, estou a aprender a criar sites com HTML e CSS. Este é o meu trabalho para a Thiranex.</p>
-</div>
-<div class="card">
-<h2>Meus Projetos</h2>
-<p>✔ Portfólio Pessoal<br>✔ Página Web com HTML e CSS<br>✔ Primeiro site publicado online</p>
-</div>
-<div class="card">
-<h2>Contacto</h2>
-<p>GitHub: <a href="https://github.com/Mario36517">github.com/Mario36517</a></p>
-</div>
-<footer>© 2026 Mário - Portfólio</footer>
+
+<main>
+  <section class="hero">
+    <div>
+      <p>Olá, eu sou 👋</p>
+      <h1>Mário<br><span>Desenvolvedor Web</span></h1>
+      <p>Sou estudante de Desenvolvimento Web em Luanda, Angola. Crio sites bonitos, rápidos e responsivos com HTML, CSS e JavaScript.</p>
+      <div class="btns">
+        <a class="btn" href="#projetos">Ver Projetos</a>
+        <a class="btn2" href="#contato">Falar Comigo</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="avatar">👨🏾‍💻</div>
+      <h3 style="margin-top:12px">Mário</h3>
+      <p style="color:var(--muted)">Desenvolvedor Front-End • Luanda</p>
+      <div class="stats">
+        <div><b>3+</b><small>Projetos</small></div>
+        <div><b>100%</b><small>Dedicação</small></div>
+        <div><b>2026</b><small>Thiranex</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <h2>Sobre Mim</h2>
+    <p class="subtitle">Um pouco da minha história</p>
+    <div class="card">
+      <p>O meu nome é Mário, sou de Luanda e estou a aprender Desenvolvimento Web na Thiranex. Gosto de transformar ideias em sites reais que funcionam no telemóvel e no computador.</p>
+      <p style="margin-top:10px">O meu objetivo é tornar-me um desenvolvedor profissional e trabalhar em projetos reais.</p>
+    </div>
+  </section>
+
+  <section id="projetos">
+    <h2>Meus Projetos</h2>
+    <p class="subtitle">Trabalhos que já fiz</p>
+    <div class="grid">
+      <article class="card"><h3>🌐 Portfólio Pessoal</h3><p>Site pessoal com HTML semântico e CSS responsivo, publicado no GitHub Pages.</p><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">GitHub Pages</span></article>
+      <article class="card"><h3>📱 Página Responsiva</h3><p>Layout Mobile-First com CSS Grid e Flexbox que se adapta a qualquer ecrã.</p><span class="tag">Grid</span><span class="tag">Flexbox</span><span class="tag">Media Query</span></article>
+      <article class="card"><h3>🌙 Dark Mode</h3><p>Site com modo claro e escuro usando Variáveis CSS e JavaScript.</p><span class="tag">CSS Variables</span><span class="tag">JavaScript</span></article>
+    </div>
+  </section>
+
+  <section id="habilidades">
+    <h2>Habilidades</h2>
+    <p class="subtitle">O que eu sei fazer</p>
+    <div class="skills">
+      <div class="skill">HTML5</div><div class="skill">CSS3</div><div class="skill">JavaScript</div><div class="skill">Git & GitHub</div><div class="skill">Responsive</div><div class="skill">Flexbox / Grid</div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <h2>Contato</h2>
+    <p class="subtitle">Vamos trabalhar juntos?</p>
+    <div class="card">
+      <p>📍 Luanda, Angola</p>
+      <p>📧 Email: mariombuinga@gemail.com</p>
+      <p>💼 GitHub: github.com/mario36517</p>
+      <div class="btns" style="margin-top:14px"><a class="btn" href="https://github.com/mario36517">Ver GitHub</a></div>
+    </div>
+  </section>
+</main>
+
+<footer><p>© 2026 Mário • Feito com coração em Luanda</p></footer>
+
+<script>
+function toggleTheme(){
+  const html=document.documentElement;
+  const isDark=html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = isDark ? '🌙 Dark' : '☀️ Light';
+}
+</script>
 </body>
 </html>
